@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Podero × Verbund — Energy Flexibility</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:     #7152CF;
+      --purple-lt:  #8B6CE8;
+      --purple-xlt: #EDE9FA;
+      --dark:       #1A1A2E;
+      --mid:        #3D3D5C;
+      --muted:      #6B7280;
+      --line:       #E5E7EB;
+      --bg:         #F9F8FF;
+      --white:      #FFFFFF;
+      --green:      #22C55E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 0 48px;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 20px; font-weight: 700; color: var(--dark); text-decoration: none;
+    }
+    .nav-logo-mark {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-lt), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 14px; font-weight: 700;
+    }
+    .nav-badge {
+      font-size: 12px; font-weight: 500; color: var(--purple);
+      background: var(--purple-xlt); border-radius: 100px;
+      padding: 4px 12px; letter-spacing: 0.3px;
+    }
+    .nav-cta {
+      background: var(--purple); color: white;
+      padding: 8px 20px; border-radius: 100px;
+      font-size: 14px; font-weight: 600; text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .nav-cta:hover { background: var(--purple-lt); transform: translateY(-1px); }
+
+    /* ── HERO ────────────────────────────────────────────────────────── */
+    .hero {
+      padding: 100px 48px 80px;
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; color: var(--purple);
+      background: var(--purple-xlt); border-radius: 100px;
+      padding: 5px 14px; margin-bottom: 24px; letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--purple); animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+    .hero h1 {
+      font-size: clamp(36px, 4.5vw, 52px);
+      font-weight: 700; line-height: 1.1;
+      letter-spacing: -1.5px; color: var(--dark);
+      margin-bottom: 24px;
+    }
+    .hero h1 em { font-style: normal; color: var(--purple); }
+    .hero p {
+      font-size: 18px; color: var(--mid); line-height: 1.7;
+      margin-bottom: 40px; max-width: 460px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--purple); color: white;
+      padding: 14px 28px; border-radius: 100px;
+      font-size: 15px; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.2s; box-shadow: 0 4px 20px rgba(113,82,207,0.35);
+    }
+    .btn-primary:hover { background: var(--purple-lt); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(113,82,207,0.4); }
+    .btn-secondary {
+      color: var(--dark); padding: 14px 28px; border-radius: 100px;
+      font-size: 15px; font-weight: 600; text-decoration: none;
+      border: 1.5px solid var(--line);
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--purple); color: var(--purple); transform: translateY(-2px); }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+    }
+    .dashboard-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 24px 80px rgba(26,26,46,0.1);
+      overflow: hidden;
+    }
+    .dash-header {
+      background: var(--dark);
+      padding: 14px 20px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dash-title { color: rgba(255,255,255,0.6); font-size: 13px; margin-left: 8px; }
+    .dash-live { margin-left: auto; display: flex; align-items: center; gap: 6px; color: var(--green); font-size: 12px; font-weight: 600; }
+    .dash-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 1.5s infinite; }
+    .dash-body { padding: 20px; }
+    .dash-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+    .dash-stat {
+      background: var(--bg); border-radius: 12px; padding: 14px;
+      text-align: center;
+    }
+    .dash-stat-val { font-size: 22px; font-weight: 700; color: var(--dark); }
+    .dash-stat-val span { color: var(--purple); }
+    .dash-stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .dash-chart { background: var(--bg); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+    .dash-chart-title { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .bars { display: flex; align-items: flex-end; gap: 6px; height: 80px; }
+    .bar {
+      flex: 1; border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, var(--purple-lt), var(--purple));
+      transition: height 0.3s;
+    }
+    .bar.dim { background: var(--line); }
+    .bar.green { background: linear-gradient(180deg, #4ade80, #22c55e); }
+    .devices { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+    .device {
+      background: var(--bg); border-radius: 10px; padding: 10px 6px;
+      text-align: center; border: 1px solid transparent;
+    }
+    .device.active { border-color: var(--purple); background: var(--purple-xlt); }
+    .device-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+    .device-lbl { font-size: 10px; color: var(--muted); font-weight: 500; }
+    .device.active .device-lbl { color: var(--purple); }
+
+    .floating-badge {
+      position: absolute; background: white;
+      border: 1px solid var(--line); border-radius: 14px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      padding: 12px 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .fb-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .fb-text { display: flex; flex-direction: column; }
+    .fb-val { font-size: 15px; font-weight: 700; color: var(--dark); }
+    .fb-lbl { font-size: 11px; color: var(--muted); }
+    .badge-revenue { bottom: -20px; left: -30px; }
+    .badge-devices { top: -20px; right: -20px; }
+
+    /* ── SECTION UTILS ───────────────────────────────────────────────── */
+    section { padding: 96px 48px; }
+    .section-inner { max-width: 1160px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--purple); background: var(--purple-xlt);
+      padding: 4px 14px; border-radius: 100px; margin-bottom: 16px;
+    }
+    .section-h2 {
+      font-size: clamp(28px, 3.5vw, 40px);
+      font-weight: 700; letter-spacing: -1px; line-height: 1.2;
+      margin-bottom: 16px; color: var(--dark);
+    }
+    .section-h2 em { font-style: normal; color: var(--purple); }
+    .section-sub { font-size: 18px; color: var(--mid); max-width: 560px; line-height: 1.7; margin-bottom: 56px; }
+
+    /* ── CHALLENGE ───────────────────────────────────────────────────── */
+    .challenge { background: var(--dark); }
+    .challenge .section-h2, .challenge .section-tag { color: white; }
+    .challenge .section-tag { background: rgba(255,255,255,0.1); }
+    .challenge .section-sub { color: rgba(255,255,255,0.6); }
+    .challenge-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .challenge-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px; padding: 32px;
+    }
+    .challenge-num {
+      font-size: 13px; font-weight: 700; color: var(--purple-lt);
+      letter-spacing: 1px; margin-bottom: 16px;
+    }
+    .challenge-card h3 { font-size: 20px; font-weight: 700; color: white; margin-bottom: 12px; line-height: 1.3; }
+    .challenge-card p { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+    /* ── HOW IT WORKS ────────────────────────────────────────────────── */
+    .how { background: var(--bg); }
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .pillar {
+      background: var(--white); border-radius: 20px; padding: 36px 32px;
+      border: 1px solid var(--line);
+      position: relative; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pillar:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(113,82,207,0.12); }
+    .pillar::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--purple-lt));
+    }
+    .pillar-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--purple-xlt);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin-bottom: 24px;
+    }
+    .pillar-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--purple); margin-bottom: 8px; }
+    .pillar h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; color: var(--dark); }
+    .pillar p { font-size: 15px; color: var(--mid); line-height: 1.65; margin-bottom: 24px; }
+    .pillar-features { list-style: none; }
+    .pillar-features li {
+      font-size: 14px; color: var(--mid); padding: 7px 0;
+      border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px;
+    }
+    .pillar-features li:last-child { border-bottom: none; }
+    .pillar-features li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--purple); flex-shrink: 0; }
+
+    /* ── DEVICES ─────────────────────────────────────────────────────── */
+    .devices-section { background: var(--white); }
+    .device-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .device-tile {
+      border: 1px solid var(--line); border-radius: 20px; padding: 32px 24px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .device-tile:hover { border-color: var(--purple); box-shadow: 0 8px 32px rgba(113,82,207,0.1); transform: translateY(-3px); }
+    .device-tile-icon { font-size: 40px; margin-bottom: 16px; display: block; }
+    .device-tile h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--dark); }
+    .device-tile p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .device-tile-stat { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--purple); }
+
+    /* ── VERBUND FIT ─────────────────────────────────────────────────── */
+    .fit { background: var(--bg); }
+    .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .fit-list { list-style: none; }
+    .fit-item {
+      display: flex; gap: 20px; padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .fit-item:last-child { border-bottom: none; }
+    .fit-item-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--purple); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+    }
+    .fit-item-body h4 { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .fit-item-body p { font-size: 14px; color: var(--mid); line-height: 1.6; }
+    .fit-right { }
+    .stat-block {
+      background: var(--white); border-radius: 20px; padding: 40px;
+      border: 1px solid var(--line); margin-bottom: 20px;
+    }
+    .stat-row { display: flex; justify-content: space-between; gap: 16px; }
+    .stat-item { text-align: center; }
+    .stat-val { font-size: 36px; font-weight: 700; color: var(--purple); line-height: 1; margin-bottom: 4px; }
+    .stat-lbl { font-size: 13px; color: var(--muted); }
+    .quote-block {
+      background: linear-gradient(135deg, var(--purple), var(--purple-lt));
+      border-radius: 20px; padding: 32px 36px;
+      color: white;
+    }
+    .quote-block p { font-size: 17px; line-height: 1.65; margin-bottom: 20px; font-style: italic; }
+    .quote-source { font-size: 13px; font-weight: 600; opacity: 0.75; }
+
+    /* ── TIMELINE / PROCESS ──────────────────────────────────────────── */
+    .process { background: var(--white); }
+    .timeline { position: relative; max-width: 760px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 22px; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(180deg, var(--purple), var(--line));
+    }
+    .timeline-item { display: flex; gap: 28px; margin-bottom: 44px; position: relative; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .t-dot {
+      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+      background: var(--purple); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; z-index: 1;
+      box-shadow: 0 0 0 5px var(--white), 0 0 0 6px var(--purple-xlt);
+    }
+    .t-body { padding-top: 10px; }
+    .t-phase { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--purple); margin-bottom: 6px; }
+    .t-body h4 { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .t-body p { font-size: 14px; color: var(--mid); line-height: 1.6; }
+
+    /* ── WHY PODERO ──────────────────────────────────────────────────── */
+    .why { background: var(--bg); }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .why-card {
+      background: var(--white); border-radius: 16px; padding: 28px;
+      border: 1px solid var(--line);
+    }
+    .why-icon { font-size: 28px; margin-bottom: 14px; }
+    .why-card h4 { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .why-card p { font-size: 14px; color: var(--mid); line-height: 1.6; }
+
+    /* ── CTA ─────────────────────────────────────────────────────────── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--dark) 0%, #2D2060 100%);
+      text-align: center; padding: 96px 48px;
+    }
+    .cta-section .section-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); }
+    .cta-section h2 {
+      font-size: clamp(32px, 4vw, 48px); font-weight: 700;
+      color: white; letter-spacing: -1.2px; margin-bottom: 16px; line-height: 1.15;
+    }
+    .cta-section h2 em { font-style: normal; color: var(--purple-lt); }
+    .cta-section p { font-size: 18px; color: rgba(255,255,255,0.65); max-width: 560px; margin: 0 auto 40px; line-height: 1.7; }
+    .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      background: white; color: var(--purple);
+      padding: 16px 32px; border-radius: 100px;
+      font-size: 15px; font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.2s; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.25); }
+    .btn-outline-white {
+      color: rgba(255,255,255,0.85); border: 1.5px solid rgba(255,255,255,0.3);
+      padding: 16px 32px; border-radius: 100px;
+      font-size: 15px; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-outline-white:hover { border-color: white; color: white; transform: translateY(-2px); }
+    .contact-info {
+      margin-top: 48px; display: flex; justify-content: center; gap: 48px;
+      padding-top: 48px; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .contact-item { text-align: center; }
+    .contact-item span { display: block; }
+    .contact-item .c-label { font-size: 12px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px; }
+    .contact-item .c-val { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.85); }
+
+    /* ── FOOTER ──────────────────────────────────────────────────────── */
+    footer {
+      background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 24px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    footer .f-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    footer .f-logo-mark {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-lt), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 11px; font-weight: 700;
+    }
+    footer .f-logo span { color: white; font-size: 14px; font-weight: 600; }
+    footer p { font-size: 13px; color: rgba(255,255,255,0.35); }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      section { padding: 64px 24px; }
+      .hero { grid-template-columns: 1fr; padding: 64px 24px; gap: 48px; }
+      .hero-visual { display: none; }
+      .challenge-grid, .pillars, .why-grid { grid-template-columns: 1fr; }
+      .device-grid { grid-template-columns: repeat(2, 1fr); }
+      .fit-grid { grid-template-columns: 1fr; }
+      .stat-row { flex-wrap: wrap; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+      .contact-info { flex-direction: column; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────────────────── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">P</div>
+    Podero
+  </a>
+  <span class="nav-badge">Prepared for Verbund</span>
+  <a href="#cta" class="nav-cta">Schedule Demo &rarr;</a>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────────────── -->
+<div style="max-width:1160px;margin:0 auto;">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Exclusively for Verbund</div>
+      <h1>Turn Verbund's Customers into a <em>Flexible Energy Asset</em></h1>
+      <p>Podero enables utilities to orchestrate millions of residential devices&nbsp;— EVs, heat pumps, PV, batteries&nbsp;— and trade their flexibility on spot and balancing markets. More revenue. Greener grid. Zero hardware.</p>
+      <div class="hero-actions">
+        <a href="#cta" class="btn-primary">Book a Demo &rarr;</a>
+        <a href="#how" class="btn-secondary">See How It Works</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="floating-badge badge-devices" style="top:-18px;right:-18px;">
+        <div class="fb-icon" style="background:#EDE9FA;">⚡</div>
+        <div class="fb-text">
+          <span class="fb-val">47,200</span>
+          <span class="fb-lbl">Devices online</span>
+        </div>
+      </div>
+
+      <div class="dashboard-card">
+        <div class="dash-header">
+          <div class="dash-dot" style="background:#FF5F57;"></div>
+          <div class="dash-dot" style="background:#FEBC2E;"></div>
+          <div class="dash-dot" style="background:#28C840;"></div>
+          <span class="dash-title">Verbund Flex Dashboard</span>
+          <span class="dash-live">LIVE</span>
+        </div>
+        <div class="dash-body">
+          <div class="dash-stats">
+            <div class="dash-stat">
+              <div class="dash-stat-val"><span>€</span>2.4M</div>
+              <div class="dash-stat-lbl">Rev. this quarter</div>
+            </div>
+            <div class="dash-stat">
+              <div class="dash-stat-val">98<span>%</span></div>
+              <div class="dash-stat-lbl">Dispatch success</div>
+            </div>
+            <div class="dash-stat">
+              <div class="dash-stat-val">182<span>MW</span></div>
+              <div class="dash-stat-lbl">Flex capacity</div>
+            </div>
+          </div>
+          <div class="dash-chart">
+            <div class="dash-chart-title">Flexibility dispatch &mdash; today</div>
+            <div class="bars">
+              <div class="bar dim" style="height:30%"></div>
+              <div class="bar dim" style="height:45%"></div>
+              <div class="bar dim" style="height:35%"></div>
+              <div class="bar" style="height:70%"></div>
+              <div class="bar" style="height:85%"></div>
+              <div class="bar green" style="height:100%"></div>
+              <div class="bar" style="height:62%"></div>
+              <div class="bar" style="height:55%"></div>
+              <div class="bar dim" style="height:40%"></div>
+              <div class="bar dim" style="height:30%"></div>
+            </div>
+          </div>
+          <div class="devices">
+            <div class="device active">
+              <span class="device-icon">🚗</span>
+              <span class="device-lbl">EV Charging</span>
+            </div>
+            <div class="device active">
+              <span class="device-icon">☀️</span>
+              <span class="device-lbl">Solar PV</span>
+            </div>
+            <div class="device">
+              <span class="device-icon">🔋</span>
+              <span class="device-lbl">Battery</span>
+            </div>
+            <div class="device active">
+              <span class="device-icon">♨️</span>
+              <span class="device-lbl">Heat Pump</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="floating-badge badge-revenue" style="bottom:-18px;left:-24px;">
+        <div class="fb-icon" style="background:#DCFCE7;">📈</div>
+        <div class="fb-text">
+          <span class="fb-val" style="color:var(--green);">+€18/device/yr</span>
+          <span class="fb-lbl">Avg. new revenue</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CHALLENGE ──────────────────────────────────────────────────── -->
+<section class="challenge">
+  <div class="section-inner">
+    <div class="section-tag">The Opportunity</div>
+    <h2 class="section-h2" style="max-width:640px;">Verbund's customers already hold the flexibility — it's just untapped</h2>
+    <p class="section-sub">Austria is one of Europe's fastest-growing markets for EVs, heat pumps, and rooftop PV. Verbund's residential base is sitting on gigawatts of latent flexibility. Podero unlocks it.</p>
+    <div class="challenge-grid">
+      <div class="challenge-card">
+        <div class="challenge-num">01 &mdash; GRID PRESSURE</div>
+        <h3>Renewables create imbalance, balancing markets reward control</h3>
+        <p>As Verbund scales wind and hydro, intraday price volatility intensifies. Demand-side flexibility is the cheapest, fastest balancing lever available — and regulators are moving quickly to reward it.</p>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-num">02 &mdash; CUSTOMER ASSETS</div>
+        <h3>Millions of connected devices sit idle between charges</h3>
+        <p>Every EV battery, heat pump, and home battery in Verbund's customer base represents controllable load or stored energy. Today that value accrues to device owners randomly — not to Verbund.</p>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-num">03 &mdash; COMPETITIVE EDGE</div>
+        <h3>VPPs are becoming a utility battleground across Europe</h3>
+        <p>E.ON, Enel, and Vattenfall are already running virtual power plants at scale. Utilities that aggregate flexibility first will own the most profitable customer relationships in the energy transition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────────────── -->
+<section class="how" id="how">
+  <div class="section-inner">
+    <div class="section-tag">How It Works</div>
+    <h2 class="section-h2">Three capabilities. One platform.</h2>
+    <p class="section-sub">Podero's end-to-end software connects directly to residential devices, builds a virtual power plant, and trades that capacity — all without any hardware investment from Verbund.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon">🎛️</div>
+        <div class="pillar-label">01 — Steer</div>
+        <h3>Real-time device control</h3>
+        <p>Aggregate and orchestrate EVs, PV inverters, heat pumps, and batteries via open protocols (OCPP, SunSpec, OpenADR, Modbus). Sub-second dispatch latency.</p>
+        <ul class="pillar-features">
+          <li>Protocol-agnostic device integration</li>
+          <li>Customer consent &amp; opt-out controls</li>
+          <li>Comfort guardrails per device type</li>
+          <li>Automated schedule optimisation</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">📊</div>
+        <div class="pillar-label">02 — Trade</div>
+        <h3>Automated market participation</h3>
+        <p>Submit flexibility bids to EPEX Spot, EXAA, and Austrian frequency balancing markets (aFRR/mFRR). Podero handles forecasting, bidding, and settlement automatically.</p>
+        <ul class="pillar-features">
+          <li>EPEX Spot intraday &amp; day-ahead</li>
+          <li>aFRR / mFRR balancing products</li>
+          <li>Price forecast &amp; bid optimisation</li>
+          <li>Automated settlement reconciliation</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🚀</div>
+        <div class="pillar-label">03 — Scale</div>
+        <h3>Built to grow with Verbund</h3>
+        <p>White-label ready for Verbund's brand. Onboard new device types or market products in days. Multi-country ready for Verbund's German and international operations.</p>
+        <ul class="pillar-features">
+          <li>Full white-label &amp; API-first design</li>
+          <li>Multi-country / multi-market support</li>
+          <li>CRM &amp; billing system integrations</li>
+          <li>Tenant architecture for subsidiaries</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DEVICES ────────────────────────────────────────────────────── -->
+<section class="devices-section">
+  <div class="section-inner">
+    <div class="section-tag">Supported Assets</div>
+    <h2 class="section-h2">Every device Verbund customers own, <em>connected</em></h2>
+    <p class="section-sub">Podero integrates with all major residential energy devices out of the box — no custom hardware, no per-device engineering sprints.</p>
+    <div class="device-grid">
+      <div class="device-tile">
+        <span class="device-tile-icon">🚗</span>
+        <h4>Electric Vehicles</h4>
+        <p>Smart charging via OCPP. V2G-ready for bidirectional flows. Compatible with all major EV wallbox brands.</p>
+        <div class="device-tile-stat">up to 11 kW per vehicle</div>
+      </div>
+      <div class="device-tile">
+        <span class="device-tile-icon">☀️</span>
+        <h4>Solar PV &amp; Inverters</h4>
+        <p>Curtailment and ramp control via SunSpec / SMA / Fronius APIs. Maximise self-consumption or trade surplus.</p>
+        <div class="device-tile-stat">250+ inverter models</div>
+      </div>
+      <div class="device-tile">
+        <span class="device-tile-icon">♨️</span>
+        <h4>Heat Pumps</h4>
+        <p>Thermal mass as a battery. Shift load by hours with zero impact on room temperature using predictive models.</p>
+        <div class="device-tile-stat">3–15 kW flex per unit</div>
+      </div>
+      <div class="device-tile">
+        <span class="device-tile-icon">🔋</span>
+        <h4>Home Batteries</h4>
+        <p>Charge / discharge dispatch in response to price signals or grid frequency. Maximise arbitrage revenue.</p>
+        <div class="device-tile-stat">sub-second dispatch</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VERBUND FIT ─────────────────────────────────────────────────── -->
+<section class="fit">
+  <div class="section-inner">
+    <div class="section-tag">Why Verbund &times; Podero</div>
+    <h2 class="section-h2" style="max-width:640px;">Purpose-built for Austria's leading utility</h2>
+    <p class="section-sub">Podero is headquartered in Vienna and has designed its platform around the specific structure of the Austrian and German energy markets.</p>
+    <div class="fit-grid">
+      <ul class="fit-list">
+        <li class="fit-item">
+          <div class="fit-item-num">1</div>
+          <div class="fit-item-body">
+            <h4>Austrian &amp; German market expertise</h4>
+            <p>Native support for APG balancing products, EXAA spot trading, and &ouml;ko strom regulations — no market-specific customisation needed.</p>
+          </div>
+        </li>
+        <li class="fit-item">
+          <div class="fit-item-num">2</div>
+          <div class="fit-item-body">
+            <h4>Scales with Verbund's customer base</h4>
+            <p>The platform is architected to orchestrate hundreds of thousands of devices without performance degradation — designed from day one for tier-1 utility volumes.</p>
+          </div>
+        </li>
+        <li class="fit-item">
+          <div class="fit-item-num">3</div>
+          <div class="fit-item-body">
+            <h4>Complements Verbund's renewable portfolio</h4>
+            <p>Demand-side flexibility pairs perfectly with intermittent hydro and wind generation — smoothing imbalances Verbund already faces in its own portfolio.</p>
+          </div>
+        </li>
+        <li class="fit-item">
+          <div class="fit-item-num">4</div>
+          <div class="fit-item-body">
+            <h4>Fast time-to-revenue</h4>
+            <p>Pilot-to-production in under 12 weeks. Verbund can go live with an initial device cohort and immediately begin earning from balancing markets while scaling.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="fit-right">
+        <div class="stat-block">
+          <div style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);margin-bottom:24px;">Indicative Verbund Opportunity</div>
+          <div class="stat-row">
+            <div class="stat-item">
+              <div class="stat-val">500k+</div>
+              <div class="stat-lbl">addressable Verbund households</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val">€18</div>
+              <div class="stat-lbl">avg. new revenue per device / year</div>
+            </div>
+          </div>
+          <div class="stat-row" style="margin-top:24px;">
+            <div class="stat-item">
+              <div class="stat-val">~200MW</div>
+              <div class="stat-lbl">latent flex capacity at 20% penetration</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val">&lt;12w</div>
+              <div class="stat-lbl">from contract to first market bid</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote-block">
+          <p>"Utilities that own the flexibility layer will define the economics of the energy transition. Demand response is not an add-on — it is the next core product."</p>
+          <span class="quote-source">Podero &mdash; Market Thesis, 2025</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ────────────────────────────────────────────────────── -->
+<section class="process">
+  <div class="section-inner">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;">
+      <div>
+        <div class="section-tag">Getting Started</div>
+        <h2 class="section-h2">From first call to live VPP in four steps</h2>
+        <p class="section-sub" style="margin-bottom:0;">A structured, low-risk pilot pathway designed for enterprise utilities — with clear milestones and measurable outcomes at every stage.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="t-dot">1</div>
+          <div class="t-body">
+            <div class="t-phase">Week 1&ndash;2</div>
+            <h4>Discovery &amp; scoping</h4>
+            <p>Map Verbund's device base, existing CRM/billing integrations, and target markets. Define pilot KPIs and revenue model.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-dot">2</div>
+          <div class="t-body">
+            <div class="t-phase">Week 3&ndash;6</div>
+            <h4>Pilot setup &amp; device onboarding</h4>
+            <p>Connect first 500–2,000 devices. Integrate with Verbund systems. Configure market connections for EXAA / APG.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-dot">3</div>
+          <div class="t-body">
+            <div class="t-phase">Week 7&ndash;12</div>
+            <h4>First market bids &amp; revenue validation</h4>
+            <p>Live dispatch and trading. Generate first P&amp;L report. Iterate on comfort settings and dispatch rules with Verbund ops team.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-dot">4</div>
+          <div class="t-body">
+            <div class="t-phase">Month 4+</div>
+            <h4>Scale to full customer base</h4>
+            <p>Roll out across Verbund's residential portfolio. Expand to additional device types, markets, and Verbund subsidiaries.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY PODERO ─────────────────────────────────────────────────── -->
+<section class="why">
+  <div class="section-inner">
+    <div class="section-tag">Why Podero</div>
+    <h2 class="section-h2">Built by energy experts, for energy companies</h2>
+    <p class="section-sub">Not a generic IoT platform retrofitted for energy. Podero was founded in Vienna specifically to solve the flexibility problem European utilities face right now.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🏙️</div>
+        <h4>Vienna-based, Austria-first</h4>
+        <p>Deep knowledge of APG, OeMAG, E-Control regulation, and the Austrian market microstructure. No translation layer needed.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔌</div>
+        <h4>Protocol-native integrations</h4>
+        <p>OCPP 1.6/2.0, OpenADR 2.0, SunSpec, CTA-2045, Modbus TCP — all supported out of the box, not as professional services.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤖</div>
+        <h4>AI-driven dispatch optimisation</h4>
+        <p>ML models forecast price, grid frequency, and device availability to maximise revenue on each dispatch event automatically.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🛡️</div>
+        <h4>GDPR &amp; energy-grade security</h4>
+        <p>Data sovereignty by design. Customer consent flows built-in. ISO 27001 alignment. EU data residency as standard.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🏗️</div>
+        <h4>API-first, white-label ready</h4>
+        <p>Full REST and webhook API surface. Embed under Verbund's brand. Integrate with existing CRM, billing, and app infrastructure.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🌍</div>
+        <h4>Pan-European market coverage</h4>
+        <p>Pre-configured for spot and balancing markets across 30+ European countries — ready when Verbund expands beyond Austria.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────────── -->
+<section class="cta-section" id="cta">
+  <div class="section-inner" style="text-align:center;">
+    <div class="section-tag">Ready to move forward?</div>
+    <h2>Let's build Verbund's <em>Virtual Power Plant</em> together</h2>
+    <p>A 30-minute technical demo tailored to Verbund's device base and target markets. No slides — live platform walkthrough with your team's specific use cases.</p>
+    <div class="cta-actions">
+      <a href="mailto:hello@podero.com?subject=Verbund%20Demo%20Request" class="btn-white">Book a Demo &rarr;</a>
+      <a href="mailto:hello@podero.com?subject=Verbund%20Pilot%20Proposal" class="btn-outline-white">Request Pilot Proposal</a>
+    </div>
+    <div class="contact-info">
+      <div class="contact-item">
+        <span class="c-label">Email</span>
+        <span class="c-val">hello@podero.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="c-label">Website</span>
+        <span class="c-val">podero.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="c-label">Headquarters</span>
+        <span class="c-val">Vienna, Austria</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+<footer>
+  <a href="#" class="f-logo">
+    <div class="f-logo-mark">P</div>
+    <span>Podero</span>
+  </a>
+  <p>&copy; 2025 Podero GmbH &mdash; Prepared exclusively for Verbund AG</p>
+</footer>
+
+</body>
+</html>
